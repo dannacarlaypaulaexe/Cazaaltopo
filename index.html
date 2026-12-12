@@ -1,0 +1,61 @@
+<html>
+<head>
+<title>Caza Topos</title>
+<style>
+  body{ font-family: Arial; text-align:center; background:#36793c; }
+  #tablero{ width:300px; margin:auto; display:grid; grid-template-columns: repeat(3, 100px); }
+  .hoyo{ width:90px; height:90px; background:#8d6e63; border-radius:50%; margin:5px; cursor:pointer; }
+  .topo{ background:yellow !important; transform:scale(1.1); }
+  #puntos{ font-size:24px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>Caza Topos</h1>
+<p>Da clic en el topo amarillo</p>
+<p id="puntos">Puntos: 0</p>
+<button onclick="iniciar()">Iniciar</button>
+<div id="tablero">
+  <div class="hoyo" onclick="cazar(this)"></div>
+  <div class="hoyo" onclick="cazar(this)"></div>
+  <div class="hoyo" onclick="cazar(this)"></div>
+  <div class="hoyo" onclick="cazar(this)"></div>
+  <div class="hoyo" onclick="cazar(this)"></div>
+  <div class="hoyo" onclick="cazar(this)"></div>
+  <div class="hoyo" onclick="cazar(this)"></div>
+  <div class="hoyo" onclick="cazar(this)"></div>
+  <div class="hoyo" onclick="cazar(this)"></div>
+</div>
+
+<script>
+  let puntos = 0;
+  let hoyos = document.querySelectorAll('.hoyo');
+
+  function iniciar(){
+    setInterval(()=>{
+      
+      hoyos.forEach(h => h.classList.remove('topo'));
+      
+      let azar = Math.floor(Math.random()*9);
+      hoyos[azar].classList.add('topo');
+    }, 800);
+  }
+
+   function cazar(elemento){
+    if(elemento.classList.contains('topo')){
+      puntos++;
+      
+      document.getElementById('puntos').textContent = 'Puntos: ' + puntos;
+      elemento.classList.remove('topo');
+    }
+  }
+</script>
+</body>
+</html>
+
+
+
+
+            
+        
+
+    
